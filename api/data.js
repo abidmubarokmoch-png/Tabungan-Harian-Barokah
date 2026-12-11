@@ -1,7 +1,8 @@
 const crypto = require("crypto");
 
-const DB_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const DB_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const env = re => { const k = Object.keys(process.env).find(n => re.test(n)); return k ? process.env[k] : undefined; };
+const DB_URL = env(/KV_REST_API_URL$/) || env(/UPSTASH_REDIS_REST_URL$/);
+const DB_TOKEN = env(/KV_REST_API_TOKEN$/) || env(/UPSTASH_REDIS_REST_TOKEN$/);
 const PIN = process.env.APP_PIN || "";
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
